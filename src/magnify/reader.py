@@ -38,8 +38,7 @@ class Reader:
                     xp = xr.open_zarr(path.parent, group=path.name, consolidated=False)
                 except Exception as e:
                     raise ValueError(
-                        f"Could not read {path} as a zarr group (matched by pattern {d!r}). "
-                        "Each match should be a zarr group directory written by magnify."
+                        f"Could not read {path} as a zarr group (matched by pattern {d!r}): {e}"
                     ) from e
                 xp.attrs["name"] = name or ""
 
